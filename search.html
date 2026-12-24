@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071225">
+<title>Search Games - Alislamiah</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Segoe UI,sans-serif}
+body{min-height:100vh;background:#060d1b;color:white}
+header{height:68px;background:#091528;border-bottom:1px solid #243b56;display:flex;align-items:center;justify-content:space-between;padding:0 5%}
+.brand{font-weight:900}.brand span{color:#20c9ec}
+select{background:#12243a;color:white;border:1px solid #29415e;border-radius:9px;padding:9px}
+main{width:92%;max-width:800px;margin:90px auto;text-align:center}
+h1{font-size:30px;margin-bottom:12px}
+p{color:#91a8c5;font-size:14px;margin-bottom:30px}
+.searchbox{display:flex;gap:9px;padding:9px;background:#102039;border:1px solid #294561;border-radius:16px}
+input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:10px;font-size:15px}
+button{background:linear-gradient(110deg,#0878ed,#19c5e8);color:white;border:0;border-radius:10px;padding:13px 20px;font-weight:bold}
+.back{display:inline-block;margin-top:28px;color:#38ccef;font-size:13px}
+@media(max-width:480px){main{margin:65px auto}.searchbox{padding:6px}button{padding:11px;font-size:12px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">ALISLAMIAH <span>GAMES</span></div>
+<select id="language">
+<option value="en">English</option>
+<option value="ar">العربية</option>
+<option value="fr">Français</option>
+<option value="es">Español</option>
+<option value="ru">Русский</option>
+<option value="tr">Türkçe</option>
+<option value="zh">中文</option>
+</select>
+</header>
+
+<main>
+<h1 id="title">Search Games</h1>
+<p id="subtitle">Find your favorite game in Alislamiah Games.</p>
+
+<form class="searchbox" id="searchForm">
+<input id="query" type="search" placeholder="Search game..." autocomplete="off" required>
+<button id="searchButton" type="submit">SEARCH</button>
+</form>
+
+<a class="back" href="index.html" id="back">← Back to Home</a>
+</main>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
+import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
+
+const config={
+apiKey:"AIzaSyBrv1ky0Br5nLb68uvdXE3o6QdzTKpIU4g",
+authDomain:"alislamiah-ai-34202.firebaseapp.com",
+projectId:"alislamiah-ai-34202",
+storageBucket:"alislamiah-ai-34202.firebasestorage.app",
+messagingSenderId:"683051452829",
+appId:"1:683051452829:web:e96e40422c7f31e563c774",
+measurementId:"G-LFQLND010S"
+};
+
+const app=initializeApp(config);
+const auth=getAuth(app);
+const $=id=>document.getElementById(id);
+
+const translations={
+en:{title:"Search Games",sub:"Find your favorite game in Alislamiah Games.",placeholder:"Search game...",button:"SEARCH",back:"← Back to Home",empty:"Enter a game name."},
+ar:{title:"البحث عن الألعاب",sub:"ابحث عن لعبتك المفضلة في ألعاب الإسلامية.",placeholder:"ابحث عن لعبة...",button:"بحث",back:"العودة للرئيسية ←",empty:"أدخل اسم اللعبة."},
+fr:{title:"Rechercher des jeux",sub:"Trouvez votre jeu préféré.",placeholder:"Rechercher un jeu...",button:"RECHERCHER",back:"← Accueil",empty:"Saisissez le nom du jeu."},
+es:{title:"Buscar juegos",sub:"Encuentra tu juego favorito.",placeholder:"Buscar juego...",button:"BUSCAR",back:"← Inicio",empty:"Escribe el nombre del juego."},
+ru:{title:"Поиск игр",sub:"Найдите свою любимую игру.",placeholder:"Название игры...",button:"ПОИСК",back:"← На главную",empty:"Введите название игры."},
+tr:{title:"Oyun ara",sub:"En sevdiğiniz oyunu bulun.",placeholder:"Oyun ara...",button:"ARA",back:"← Ana sayfa",empty:"Oyun adını girin."},
+zh:{title:"搜索游戏",sub:"查找你最喜欢的游戏。",placeholder:"搜索游戏...",button:"搜索",back:"← 返回首页",empty:"请输入游戏名称。"}
+};
+
+let lang=localStorage.getItem("aatb_language")||"en";
+if(!translations[lang])lang="en";
+
+function apply(){
+const t=translations[lang];
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+$("language").value=lang;
+$("title").textContent=t.title;
+$("subtitle").textContent=t.sub;
+$("query").placeholder=t.placeholder;
+$("searchButton").textContent=t.button;
+$("back").textContent=t.back;
+}
+$("language").onchange=e=>{
+lang=e.target.value;
+localStorage.setItem("aatb_language",lang);
+apply();
+};
+apply();
+
+$("searchForm").onsubmit=e=>{
+e.preventDefault();
+const q=$("query").value.trim();
+if(!q){alert(translations[lang].empty);return}
+location.href="results.html?q="+encodeURIComponent(q);
+};
+
+onAuthStateChanged(auth,user=>{
+if(!user)location.replace("signin.html");
+});
+</script>
+</body>
+</html>
