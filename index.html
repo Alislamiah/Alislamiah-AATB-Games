@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071225">
+<title>Alislamiah AATB Games</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Segoe UI,sans-serif}
+:root{--bg:#060d1b;--panel:#101f34;--line:#243b56;--cyan:#20c9ec;--muted:#91a8c5}
+body{background:var(--bg);color:white;min-height:100vh}
+a{text-decoration:none;color:inherit}
+button,select{cursor:pointer}
+.header{height:72px;padding:0 4%;display:flex;align-items:center;gap:14px;background:#091528;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-size:16px;font-weight:900;white-space:nowrap}
+.brand span{color:var(--cyan)}
+.search{height:42px;max-width:650px;flex:1;margin:auto;background:#12243a;border:1px solid #29415e;border-radius:12px;display:flex;align-items:center;padding:0 13px;gap:10px;color:#91a8c5}
+.search input{width:100%;border:0;outline:0;background:none;color:white;cursor:pointer}
+.lang{background:#12243a;border:1px solid var(--line);border-radius:9px;padding:9px 5px;color:white;max-width:88px;font-size:11px}
+.account{width:42px;height:42px;border:2px solid var(--cyan);border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#142b45;flex-shrink:0}
+.account img{width:100%;height:100%;object-fit:cover}
+.container{width:92%;max-width:1450px;margin:auto}
+.welcome{padding:30px 0 20px}
+.welcome h1{font-size:27px}
+.welcome p{color:var(--muted);font-size:13px;margin-top:8px}
+.feature{min-height:235px;margin:12px 0 35px;padding:28px;border:1px solid #245078;border-radius:22px;background:radial-gradient(circle at 80% 30%,#087cf055,transparent 40%),linear-gradient(115deg,#102b49,#09172a);display:flex;align-items:center;justify-content:space-between;gap:15px;overflow:hidden}
+.feature-info{flex:1;min-width:0}
+.tag{display:inline-block;padding:7px 11px;border:1px solid #258bc5;border-radius:7px;color:#4edcff;background:#087cf022;font-size:11px;font-weight:bold;margin-bottom:15px}
+.feature h2{font-size:27px;margin-bottom:10px}
+.feature p{font-size:13px;color:#b0c3da;line-height:1.7}
+.feature button{margin-top:18px;background:linear-gradient(110deg,#0878ed,#19c5e8);border:0;border-radius:10px;padding:12px 22px;color:white;font-weight:bold}
+.feature img{width:160px;height:160px;object-fit:contain;flex-shrink:0}
+.section{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+.section h2{font-size:21px}
+.section span{font-size:12px;color:var(--muted)}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-bottom:45px}
+.game-card{background:linear-gradient(145deg,#142841,#0b1729);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s;min-width:0}
+.game-card:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.cover{aspect-ratio:1.25;display:grid;place-items:center;background:radial-gradient(circle,#1b3b5b,#0a1729);padding:17px}
+.cover img{width:100%;height:100%;max-width:155px;max-height:155px;object-fit:contain}
+.details{padding:13px}
+.details h3{font-size:14px;margin-bottom:7px}
+.details p{font-size:11px;color:var(--muted);line-height:1.5}
+.view{display:block;margin-top:12px;padding:10px;text-align:center;border-radius:9px;background:#173b60;color:#5bdcff;font-weight:bold;font-size:12px}
+footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:#718aa8;font-size:11px}
+.splash{position:fixed;inset:0;background:#061020;z-index:100;transition:opacity .5s;display:grid;place-items:center}
+.splash img{width:100%;height:100%;object-fit:cover}
+.splash.hide{opacity:0;pointer-events:none}
+@media(min-width:850px){.games{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.feature{min-height:270px}.feature img{width:200px;height:200px}}
+@media(max-width:520px){.header{height:64px;padding:0 3%;gap:8px}.brand{font-size:12px}.search{height:39px;padding:0 8px}.search input{font-size:11px}.account{width:36px;height:36px}.feature{min-height:180px;padding:17px}.feature h2{font-size:19px}.feature p{font-size:11px}.feature img{width:100px;height:100px}.feature button{padding:10px 13px;font-size:11px}.details{padding:10px}.details h3{font-size:12px}}
+</style>
+</head>
+<body>
+
+<div class="splash" id="splash">
+<img src="splash.png" alt="Alislamiah AATB Games">
+</div>
+
+<header class="header">
+<div class="brand">ALISLAMIAH <span>GAMES</span></div>
+<a class="search" href="search.html">
+<span>⌕</span><input readonly id="searchPlaceholder" placeholder="Search game">
+</a>
+<select class="lang" id="language" aria-label="Language">
+<option value="en">English</option>
+<option value="ar">العربية</option>
+<option value="fr">Français</option>
+<option value="es">Español</option>
+<option value="ru">Русский</option>
+<option value="tr">Türkçe</option>
+<option value="zh">中文</option>
+</select>
+<a href="account.html" class="account" id="account">👤</a>
+</header>
+
+<main class="container">
+<section class="welcome">
+<h1 id="welcome">Welcome to AATB Games</h1>
+<p id="subtitle">Discover games. Play. Compete. Have fun.</p>
+</section>
+
+<section class="feature">
+<div class="feature-info">
+<div class="tag" id="featuredTag">FEATURED GAME</div>
+<h2 id="featuredName"></h2>
+<p id="featuredDesc"></p>
+<button id="featuredPlay">Explore Game →</button>
+</div>
+<img id="featuredImage" src="Sudoku.png" alt="Featured game">
+</section>
+
+<section>
+<div class="section">
+<h2 id="explore">Explore Games</h2>
+<span id="gameCount"></span>
+</div>
+<div class="games" id="games"></div>
+</section>
+</main>
+
+<footer id="footer"></footer>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
+import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
+import{getFirestore,doc,getDoc}from"https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
+
+const config={
+apiKey:"AIzaSyBrv1ky0Br5nLb68uvdXE3o6QdzTKpIU4g",
+authDomain:"alislamiah-ai-34202.firebaseapp.com",
+projectId:"alislamiah-ai-34202",
+storageBucket:"alislamiah-ai-34202.firebasestorage.app",
+messagingSenderId:"683051452829",
+appId:"1:683051452829:web:e96e40422c7f31e563c774",
+measurementId:"G-LFQLND010S"
+};
+
+const app=initializeApp(config);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const $=id=>document.getElementById(id);
+
+const games=[
+{id:"sudoku",name:"Alislamiah Sudoku",icon:"Sudoku.png",desc:{
+en:"Challenge your mind with the ultimate Sudoku experience.",
+ar:"اختبر ذكاءك واستمتع بتجربة سودوكو مميزة.",
+fr:"Défiez votre esprit avec une expérience Sudoku.",
+es:"Desafía tu mente con una experiencia Sudoku.",
+ru:"Испытайте свой ум в увлекательном судоку.",
+tr:"Sudoku ile zihninizi zorlayın.",
+zh:"通过数独挑战你的思维。"
+}},
+{id:"crash",name:"Alislamiah Crash Word",icon:"Crash.png",desc:{
+en:"Test your vocabulary and solve exciting word challenges.",
+ar:"اختبر مفرداتك وحل تحديات الكلمات الممتعة.",
+fr:"Testez votre vocabulaire avec des défis de mots.",
+es:"Pon a prueba tu vocabulario con retos de palabras.",
+ru:"Проверьте свой словарный запас в игре слов.",
+tr:"Kelime bilginizi eğlenceli görevlerle test edin.",
+zh:"测试你的词汇量，挑战有趣的文字谜题。"
+}}
+];
+
+const translations={
+en:{welcome:"Welcome to AATB Games",subtitle:"Discover games. Play. Compete. Have fun.",search:"Search game",tag:"FEATURED GAME",explore:"Explore Games",play:"Explore Game →",view:"VIEW GAME →",count:"Games",footer:"Alislamiah AATB Games · All rights reserved"},
+ar:{welcome:"مرحباً بك في ألعاب الإسلامية",subtitle:"اكتشف الألعاب والعب وتنافس واستمتع.",search:"ابحث عن لعبة",tag:"اللعبة المميزة",explore:"اكتشف الألعاب",play:"استكشف اللعبة ←",view:"عرض اللعبة ←",count:"ألعاب",footer:"ألعاب الإسلامية · جميع الحقوق محفوظة"},
+fr:{welcome:"Bienvenue sur AATB Games",subtitle:"Découvrez, jouez et relevez des défis.",search:"Rechercher un jeu",tag:"JEU À LA UNE",explore:"Découvrir les jeux",play:"Découvrir →",view:"VOIR LE JEU →",count:"Jeux",footer:"Tous droits réservés"},
+es:{welcome:"Bienvenido a AATB Games",subtitle:"Descubre juegos, juega y compite.",search:"Buscar juego",tag:"JUEGO DESTACADO",explore:"Explorar juegos",play:"Explorar juego →",view:"VER JUEGO →",count:"Juegos",footer:"Todos los derechos reservados"},
+ru:{welcome:"Добро пожаловать в AATB Games",subtitle:"Открывайте игры, играйте и соревнуйтесь.",search:"Поиск игры",tag:"РЕКОМЕНДУЕМАЯ ИГРА",explore:"Все игры",play:"Открыть игру →",view:"ОТКРЫТЬ →",count:"Игр",footer:"Все права защищены"},
+tr:{welcome:"AATB Games'e hoş geldiniz",subtitle:"Oyunları keşfet, oyna ve yarış.",search:"Oyun ara",tag:"ÖNE ÇIKAN OYUN",explore:"Oyunları keşfet",play:"Oyunu keşfet →",view:"OYUNU GÖR →",count:"Oyun",footer:"Tüm hakları saklıdır"},
+zh:{welcome:"欢迎来到 AATB Games",subtitle:"发现游戏、尽情游玩、挑战自我。",search:"搜索游戏",tag:"精选游戏",explore:"探索游戏",play:"探索游戏 →",view:"查看游戏 →",count:"款游戏",footer:"版权所有"}
+};
+
+let lang=localStorage.getItem("aatb_language")||"en";
+if(!translations[lang])lang="en";
+let currentFeatured=games[0];
+
+function applyLanguage(){
+const t=translations[lang];
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+$("language").value=lang;
+$("welcome").textContent=t.welcome;
+$("subtitle").textContent=t.subtitle;
+$("searchPlaceholder").placeholder=t.search;
+$("featuredTag").textContent=t.tag;
+$("explore").textContent=t.explore;
+$("featuredPlay").textContent=t.play;
+$("gameCount").textContent=games.length+" "+t.count;
+$("footer").textContent=t.footer;
+$("featuredDesc").textContent=currentFeatured.desc[lang];
+document.querySelectorAll(".view").forEach(el=>el.textContent=t.view);
+document.querySelectorAll("[data-desc]").forEach(el=>{
+const game=games.find(g=>g.id===el.dataset.desc);
+if(game)el.textContent=game.desc[lang];
+});
+}
+
+function renderGames(){
+$("games").innerHTML=games.map(g=>`
+<a class="game-card" href="Game.html?game=${g.id}">
+<div class="cover"><img src="${g.icon}" alt="${g.name}"></div>
+<div class="details">
+<h3>${g.name}</h3>
+<p data-desc="${g.id}">${g.desc[lang]}</p>
+<span class="view">${translations[lang].view}</span>
+</div></a>`).join("");
+}
+
+function chooseFeatured(){
+currentFeatured=games[Math.floor(Math.random()*games.length)];
+$("featuredName").textContent=currentFeatured.name;
+$("featuredImage").src=currentFeatured.icon;
+$("featuredImage").alt=currentFeatured.name;
+$("featuredPlay").onclick=()=>location.href="Game.html?game="+currentFeatured.id;
+applyLanguage();
+}
+
+$("language").addEventListener("change",e=>{
+lang=e.target.value;
+localStorage.setItem("aatb_language",lang);
+applyLanguage();
+});
+
+renderGames();
+chooseFeatured();
+
+const splashPromise=new Promise(resolve=>{
+setTimeout(()=>{
+$("splash").classList.add("hide");
+setTimeout(()=>{$("splash").remove();resolve()},550);
+},5000);
+});
+
+onAuthStateChanged(auth,async user=>{
+await splashPromise;
+if(!user){
+location.replace("signin.html");
+return;
+}
+try{
+const ref=doc(db,"users",user.uid,"crash_word","profile");
+const snap=await getDoc(ref);
+const profile=snap.exists()?snap.data():{};
+const name=profile.name||user.displayName||user.email?.split("@")[0]||"Player";
+$("welcome").textContent=(
+lang==="ar"?"مرحباً، ":lang==="fr"?"Bonjour, ":lang==="es"?"Hola, ":lang==="ru"?"Привет, ":lang==="tr"?"Merhaba, ":lang==="zh"?"你好，":"Welcome, "
+)+name;
+const photo=profile.photoURL||user.photoURL;
+if(photo)$("account").innerHTML=`<img src="${photo}" alt="Account">`;
+}catch(e){console.error("Profile error:",e)}
+});
+</script>
+</body>
+</html>
