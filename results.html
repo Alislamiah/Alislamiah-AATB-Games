@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071225">
+<title>Search Results - Alislamiah Games</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Segoe UI,sans-serif}
+body{background:#060d1b;color:white;min-height:100vh}
+header{height:68px;background:#091528;border-bottom:1px solid #243b56;display:flex;align-items:center;justify-content:space-between;padding:0 5%}
+.brand{font-weight:900}.brand span{color:#20c9ec}
+select{background:#12243a;color:white;border:1px solid #29415e;border-radius:9px;padding:9px}
+main{width:92%;max-width:1200px;margin:35px auto}
+h1{font-size:25px;margin-bottom:10px}
+.subtitle{color:#91a8c5;font-size:13px;margin-bottom:25px}
+.searchbar{display:flex;gap:10px;margin-bottom:30px}
+.searchbar input{flex:1;min-width:0;background:#102039;border:1px solid #294561;border-radius:10px;padding:13px;color:white;outline:none}
+button{border:0;border-radius:10px;background:linear-gradient(110deg,#0878ed,#19c5e8);color:white;padding:12px 20px;font-weight:bold}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{border:1px solid #243b56;background:#101f34;border-radius:15px;overflow:hidden}
+.cover{aspect-ratio:1.25;display:grid;place-items:center;background:#0a1729;padding:18px}
+.cover img{width:100%;height:100%;max-width:145px;max-height:145px;object-fit:contain}
+.info{padding:13px}
+.info h3{font-size:14px;margin-bottom:8px}
+.info p{font-size:11px;color:#91a8c5;line-height:1.6}
+.open{display:block;margin-top:12px;text-align:center;background:#173b60;color:#5bdcff;border-radius:8px;padding:11px;font-size:12px;font-weight:bold;text-decoration:none}
+.empty{padding:40px 15px;border:1px dashed #294561;border-radius:15px;color:#91a8c5;text-align:center;grid-column:1/-1}
+.home{display:inline-block;margin-top:30px;color:#3ccded;text-decoration:none;font-size:13px}
+@media(min-width:850px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">ALISLAMIAH <span>GAMES</span></div>
+<select id="language">
+<option value="en">English</option>
+<option value="ar">العربية</option>
+<option value="fr">Français</option>
+<option value="es">Español</option>
+<option value="ru">Русский</option>
+<option value="tr">Türkçe</option>
+<option value="zh">中文</option>
+</select>
+</header>
+
+<main>
+<h1 id="title">Search Results</h1>
+<p class="subtitle" id="subtitle"></p>
+<form class="searchbar" id="form">
+<input id="query" type="search" placeholder="Search game..." required>
+<button id="button">SEARCH</button>
+</form>
+<div class="games" id="games"></div>
+<a href="index.html" class="home" id="home">← Back to Home</a>
+</main>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
+import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
+
+const config={
+apiKey:"AIzaSyBrv1ky0Br5nLb68uvdXE3o6QdzTKpIU4g",
+authDomain:"alislamiah-ai-34202.firebaseapp.com",
+projectId:"alislamiah-ai-34202",
+storageBucket:"alislamiah-ai-34202.firebasestorage.app",
+messagingSenderId:"683051452829",
+appId:"1:683051452829:web:e96e40422c7f31e563c774",
+measurementId:"G-LFQLND010S"
+};
+const app=initializeApp(config);
+const auth=getAuth(app);
+const $=id=>document.getElementById(id);
+
+const games=[
+{id:"sudoku",name:"Alislamiah Sudoku",icon:"Sudoku.png",keywords:["sudoku","number","numbers","أرقام","سودوكو","chiffres","nombres","números","судоку","числа","sayı","sayılar","数独","数字"]},
+{id:"crash",name:"Alislamiah Crash Word",icon:"Crash.png",keywords:["crash","word","words","vocabulary","كلمات","كلمة","كراش","كلمات كراش","mots","mot","palabras","palabra","слова","слово","kelime","kelimeler","文字","单词"]}
+];
+
+const T={
+en:{title:"Search Results",search:"Search game...",button:"SEARCH",home:"← Back to Home",found:"Results for",none:"No games found. Try another search.",open:"VIEW GAME →",descs:["Sudoku puzzle game","Word challenge game"]},
+ar:{title:"نتائج البحث",search:"ابحث عن لعبة...",button:"بحث",home:"العودة للرئيسية ←",found:"نتائج البحث عن",none:"لم يتم العثور على ألعاب. جرّب كلمة أخرى.",open:"عرض اللعبة ←",descs:["لعبة ألغاز سودوكو","لعبة تحديات الكلمات"]},
+fr:{title:"Résultats de recherche",search:"Rechercher un jeu...",button:"RECHERCHER",home:"← Accueil",found:"Résultats pour",none:"Aucun jeu trouvé.",open:"VOIR LE JEU →",descs:["Jeu de Sudoku","Jeu de mots"]},
+es:{title:"Resultados de búsqueda",search:"Buscar juego...",button:"BUSCAR",home:"← Inicio",found:"Resultados para",none:"No se encontraron juegos.",open:"VER JUEGO →",descs:["Juego de Sudoku","Juego de palabras"]},
+ru:{title:"Результаты поиска",search:"Поиск игры...",button:"ПОИСК",home:"← На главную",found:"Результаты для",none:"Игры не найдены.",open:"ОТКРЫТЬ →",descs:["Игра судоку","Игра в слова"]},
+tr:{title:"Arama sonuçları",search:"Oyun ara...",button:"ARA",home:"← Ana sayfa",found:"Arama sonuçları:",none:"Oyun bulunamadı.",open:"OYUNU GÖR →",descs:["Sudoku oyunu","Kelime oyunu"]},
+zh:{title:"搜索结果",search:"搜索游戏...",button:"搜索",home:"← 返回首页",found:"搜索结果：",none:"没有找到游戏。",open:"查看游戏 →",descs:["数独游戏","文字挑战游戏"]}
+};
+
+let lang=localStorage.getItem("aatb_language")||"en";
+if(!T[lang])lang="en";
+let q=new URLSearchParams(location.search).get("q")||"";
+
+function render(){
+const t=T[lang];
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+$("language").value=lang;
+$("title").textContent=t.title;
+$("query").placeholder=t.search;
+$("query").value=q;
+$("button").textContent=t.button;
+$("home").textContent=t.home;
+$("subtitle").textContent=t.found+" : "+q;
+
+const normalized=q.trim().toLocaleLowerCase();
+const matches=games.filter(g=>
+g.name.toLocaleLowerCase().includes(normalized)||
+g.keywords.some(k=>k.toLocaleLowerCase().includes(normalized))
+);
+
+if(!normalized){
+$("games").innerHTML=`<div class="empty">${t.none}</div>`;
+return;
+}
+
+if(!matches.length){
+$("games").innerHTML=`<div class="empty">${t.none}</div>`;
+return;
+}
+
+$("games").innerHTML=matches.map(g=>{
+const index=games.indexOf(g);
+return `<article class="card">
+<div class="cover"><img src="${g.icon}" alt="${g.name}"></div>
+<div class="info">
+<h3>${g.name}</h3>
+<p>${t.descs[index]}</p>
+<a class="open" href="Game.html?game=${g.id}">${t.open}</a>
+</div></article>`;
+}).join("");
+}
+
+$("language").onchange=e=>{
+lang=e.target.value;
+localStorage.setItem("aatb_language",lang);
+render();
+};
+
+$("form").onsubmit=e=>{
+e.preventDefault();
+q=$("query").value.trim();
+history.replaceState(null,"","results.html?q="+encodeURIComponent(q));
+render();
+};
+
+render();
+
+onAuthStateChanged(auth,user=>{
+if(!user)location.replace("signin.html");
+});
+</script>
+</body>
+</html>
