@@ -1,0 +1,604 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071225">
+<title>My Account | Alislamiah AATB Games</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Segoe UI,Tahoma,Arial,sans-serif}
+:root{
+--bg:#060d1b;
+--panel:#0d1b30;
+--panel2:#122641;
+--blue:#2584ff;
+--cyan:#35d8ed;
+--text:#f3f7ff;
+--muted:#91a4bf;
+--border:rgba(255,255,255,.08);
+}
+body{
+min-height:100vh;
+background:
+radial-gradient(circle at 50% -10%,rgba(37,132,255,.19),transparent 40%),
+var(--bg);
+color:var(--text);
+}
+button,select{font:inherit}
+button{cursor:pointer}
+header{
+height:70px;
+padding:0 6%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid var(--border);
+background:rgba(6,13,27,.88);
+position:sticky;
+top:0;
+z-index:5;
+backdrop-filter:blur(15px);
+}
+.brand{
+display:flex;
+align-items:center;
+gap:11px;
+font-weight:800;
+letter-spacing:.5px;
+}
+.brand-mark{
+width:38px;height:38px;
+border-radius:12px;
+background:linear-gradient(135deg,#1675ff,#27d8e8);
+display:grid;
+place-items:center;
+font-size:20px;
+font-weight:900;
+box-shadow:0 0 22px #1685ff55;
+}
+.brand small{display:block;color:var(--cyan);font-size:10px;letter-spacing:2px}
+.header-actions{display:flex;align-items:center;gap:10px}
+select{
+background:var(--panel);
+color:white;
+border:1px solid var(--border);
+border-radius:10px;
+padding:9px;
+outline:none;
+max-width:120px;
+}
+.back{
+border:1px solid var(--border);
+background:var(--panel);
+color:white;
+padding:10px 15px;
+border-radius:10px;
+}
+main{
+width:min(900px,92%);
+margin:35px auto 60px;
+}
+.page-title{margin-bottom:23px}
+.page-title h1{font-size:27px}
+.page-title p{color:var(--muted);margin-top:7px;font-size:14px}
+.profile-card{
+background:linear-gradient(145deg,#102442,#0b172a);
+border:1px solid rgba(66,151,255,.2);
+border-radius:22px;
+padding:27px;
+position:relative;
+overflow:hidden;
+}
+.profile-card:before{
+content:"";
+position:absolute;
+width:220px;height:220px;
+border-radius:50%;
+background:#1685ff12;
+filter:blur(25px);
+top:-110px;right:-70px;
+}
+.profile-top{
+position:relative;
+display:flex;
+align-items:center;
+gap:20px;
+flex-wrap:wrap;
+}
+.avatar{
+width:92px;height:92px;
+border-radius:50%;
+border:3px solid #35d8ed;
+background:linear-gradient(135deg,#1675ff,#122641);
+display:grid;
+place-items:center;
+overflow:hidden;
+font-size:34px;
+font-weight:800;
+flex-shrink:0;
+box-shadow:0 0 25px #1685ff33;
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.user-info{min-width:0}
+.user-info h2{font-size:23px;overflow-wrap:anywhere}
+.user-info p{color:var(--muted);margin-top:7px;overflow-wrap:anywhere}
+.status{
+display:inline-flex;
+align-items:center;
+gap:7px;
+margin-top:12px;
+padding:6px 11px;
+border-radius:20px;
+background:#16c78416;
+color:#45e6a3;
+font-size:12px;
+}
+.status:before{
+content:"";
+width:7px;height:7px;
+border-radius:50%;
+background:#45e6a3;
+}
+.section-title{
+font-size:17px;
+margin:28px 0 15px;
+}
+.info-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:13px;
+}
+.info-box{
+background:var(--panel);
+border:1px solid var(--border);
+padding:17px;
+border-radius:14px;
+min-width:0;
+}
+.info-box span{
+display:block;
+font-size:12px;
+color:var(--muted);
+margin-bottom:9px;
+}
+.info-box strong{
+font-size:14px;
+overflow-wrap:anywhere;
+display:block;
+}
+.uid-row{
+display:flex;
+align-items:center;
+gap:8px;
+}
+.uid-row strong{flex:1;min-width:0}
+.copy{
+border:0;
+background:#1d70d9;
+color:white;
+padding:7px 10px;
+border-radius:8px;
+font-size:12px;
+}
+.actions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:25px;
+}
+.action{
+border:0;
+padding:14px;
+border-radius:12px;
+font-weight:700;
+color:white;
+background:linear-gradient(135deg,#1675ff,#2455c7);
+}
+.action.secondary{
+background:var(--panel2);
+border:1px solid var(--border);
+}
+.action.logout{
+background:#391b2b;
+border:1px solid #a63857;
+color:#ff9bb4;
+}
+.message{
+margin-top:17px;
+text-align:center;
+font-size:13px;
+color:var(--muted);
+}
+footer{
+text-align:center;
+color:#61748f;
+font-size:12px;
+padding:20px;
+}
+.loading{
+text-align:center;
+padding:70px 15px;
+color:var(--muted);
+}
+.spinner{
+width:35px;height:35px;
+border:3px solid #263c59;
+border-top-color:var(--cyan);
+border-radius:50%;
+animation:spin .8s linear infinite;
+margin:0 auto 17px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){
+header{padding:0 4%;height:64px}
+.brand{font-size:13px}
+.brand-mark{width:34px;height:34px}
+main{margin-top:25px}
+.profile-card{padding:20px}
+.info-grid{grid-template-columns:1fr}
+.actions{grid-template-columns:1fr}
+.page-title h1{font-size:23px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-mark">A</div>
+    <div>
+      ALISLAMIAH
+      <small>AATB GAMES</small>
+    </div>
+  </div>
+
+  <div class="header-actions">
+    <select id="language" aria-label="Language">
+      <option value="ar">العربية</option>
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+      <option value="es">Español</option>
+      <option value="ru">Русский</option>
+      <option value="tr">Türkçe</option>
+      <option value="zh">中文</option>
+    </select>
+    <button class="back" id="backBtn">←</button>
+  </div>
+</header>
+
+<main>
+  <div class="page-title">
+    <h1 id="pageTitle">حسابي</h1>
+    <p id="pageSubtitle">إدارة معلومات حسابك في Alislamiah AATB Games</p>
+  </div>
+
+  <div id="loading" class="loading">
+    <div class="spinner"></div>
+    <p id="loadingText">جاري تحميل معلومات حسابك...</p>
+  </div>
+
+  <div id="accountContent" hidden>
+    <section class="profile-card">
+      <div class="profile-top">
+        <div class="avatar" id="avatar">A</div>
+        <div class="user-info">
+          <h2 id="userName">User</h2>
+          <p id="userEmail">—</p>
+          <div class="status" id="accountStatus">Active Account</div>
+        </div>
+      </div>
+    </section>
+
+    <h3 class="section-title" id="detailsTitle">معلومات الحساب</h3>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <span id="nameLabel">الاسم</span>
+        <strong id="detailName">—</strong>
+      </div>
+
+      <div class="info-box">
+        <span id="emailLabel">البريد الإلكتروني</span>
+        <strong id="detailEmail">—</strong>
+      </div>
+
+      <div class="info-box">
+        <span id="providerLabel">طريقة تسجيل الدخول</span>
+        <strong id="detailProvider">—</strong>
+      </div>
+
+      <div class="info-box">
+        <span id="dateLabel">آخر تسجيل دخول</span>
+        <strong id="detailDate">—</strong>
+      </div>
+
+      <div class="info-box" style="grid-column:1/-1">
+        <span>UID</span>
+        <div class="uid-row">
+          <strong id="detailUid">—</strong>
+          <button class="copy" id="copyUid">نسخ</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="action" id="homeBtn">⌂ الصفحة الرئيسية</button>
+      <button class="action secondary" id="shareBtn">↗ مشاركة الحساب</button>
+      <button class="action logout" id="logoutBtn">تسجيل الخروج</button>
+    </div>
+
+    <p class="message" id="message"></p>
+  </div>
+</main>
+
+<footer>© Alislamiah AATB Games — All rights reserved.</footer>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
+
+import {
+ getAuth,
+ onAuthStateChanged,
+ signOut
+} from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc
+} from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
+
+const config={
+ apiKey:"AIzaSyBrv1ky0Br5nLb68uvdXE3o6QdzTKpIU4g",
+ authDomain:"alislamiah-ai-34202.firebaseapp.com",
+ projectId:"alislamiah-ai-34202",
+ storageBucket:"alislamiah-ai-34202.firebasestorage.app",
+ messagingSenderId:"683051452829",
+ appId:"1:683051452829:web:e96e40422c7f31e563c774",
+ measurementId:"G-LFQLND010S"
+};
+
+const app=initializeApp(config);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+const $=id=>document.getElementById(id);
+
+const translations={
+ ar:{
+  title:"حسابي",subtitle:"إدارة معلومات حسابك في Alislamiah AATB Games",
+  loading:"جاري تحميل معلومات حسابك...",details:"معلومات الحساب",
+  name:"الاسم",email:"البريد الإلكتروني",provider:"طريقة تسجيل الدخول",
+  date:"آخر تسجيل دخول",copy:"نسخ",copied:"تم نسخ UID بنجاح",
+  home:"⌂ الصفحة الرئيسية",share:"↗ مشاركة الحساب",
+  logout:"تسجيل الخروج",active:"حساب نشط",
+  error:"تعذر تحميل الحساب",notLogged:"يجب تسجيل الدخول أولاً",
+  logoutConfirm:"هل تريد تسجيل الخروج؟",unknown:"غير معروف",
+  shared:"حسابي في Alislamiah AATB Games"
+ },
+ en:{
+  title:"My Account",subtitle:"Manage your Alislamiah AATB Games account",
+  loading:"Loading your account...",details:"Account Information",
+  name:"Name",email:"Email Address",provider:"Sign-in Method",
+  date:"Last Login",copy:"Copy",copied:"UID copied successfully",
+  home:"⌂ Home",share:"↗ Share Account",
+  logout:"Sign Out",active:"Active Account",
+  error:"Unable to load account",notLogged:"Please sign in first",
+  logoutConfirm:"Are you sure you want to sign out?",unknown:"Unknown",
+  shared:"My Alislamiah AATB Games account"
+ },
+ fr:{
+  title:"Mon compte",subtitle:"Gérez votre compte Alislamiah AATB Games",
+  loading:"Chargement du compte...",details:"Informations du compte",
+  name:"Nom",email:"Adresse e-mail",provider:"Méthode de connexion",
+  date:"Dernière connexion",copy:"Copier",copied:"UID copié",
+  home:"⌂ Accueil",share:"↗ Partager le compte",
+  logout:"Déconnexion",active:"Compte actif",
+  error:"Impossible de charger le compte",notLogged:"Veuillez vous connecter",
+  logoutConfirm:"Voulez-vous vous déconnecter?",unknown:"Inconnu",
+  shared:"Mon compte Alislamiah AATB Games"
+ },
+ es:{
+  title:"Mi cuenta",subtitle:"Administra tu cuenta Alislamiah AATB Games",
+  loading:"Cargando cuenta...",details:"Información de la cuenta",
+  name:"Nombre",email:"Correo electrónico",provider:"Método de acceso",
+  date:"Último inicio de sesión",copy:"Copiar",copied:"UID copiado",
+  home:"⌂ Inicio",share:"↗ Compartir cuenta",
+  logout:"Cerrar sesión",active:"Cuenta activa",
+  error:"No se pudo cargar la cuenta",notLogged:"Inicia sesión primero",
+  logoutConfirm:"¿Quieres cerrar sesión?",unknown:"Desconocido",
+  shared:"Mi cuenta Alislamiah AATB Games"
+ },
+ ru:{
+  title:"Мой аккаунт",subtitle:"Управление аккаунтом Alislamiah AATB Games",
+  loading:"Загрузка аккаунта...",details:"Информация об аккаунте",
+  name:"Имя",email:"Электронная почта",provider:"Способ входа",
+  date:"Последний вход",copy:"Копировать",copied:"UID скопирован",
+  home:"⌂ Главная",share:"↗ Поделиться",
+  logout:"Выйти",active:"Активный аккаунт",
+  error:"Не удалось загрузить аккаунт",notLogged:"Сначала войдите",
+  logoutConfirm:"Выйти из аккаунта?",unknown:"Неизвестно",
+  shared:"Мой аккаунт Alislamiah AATB Games"
+ },
+ tr:{
+  title:"Hesabım",subtitle:"Alislamiah AATB Games hesabını yönet",
+  loading:"Hesap yükleniyor...",details:"Hesap Bilgileri",
+  name:"İsim",email:"E-posta",provider:"Giriş yöntemi",
+  date:"Son giriş",copy:"Kopyala",copied:"UID kopyalandı",
+  home:"⌂ Ana Sayfa",share:"↗ Hesabı Paylaş",
+  logout:"Çıkış Yap",active:"Aktif Hesap",
+  error:"Hesap yüklenemedi",notLogged:"Önce giriş yapın",
+  logoutConfirm:"Çıkış yapmak istiyor musunuz?",unknown:"Bilinmiyor",
+  shared:"Alislamiah AATB Games hesabım"
+ },
+ zh:{
+  title:"我的账户",subtitle:"管理您的 Alislamiah AATB Games 账户",
+  loading:"正在加载账户...",details:"账户信息",
+  name:"姓名",email:"电子邮件",provider:"登录方式",
+  date:"最后登录",copy:"复制",copied:"UID 已复制",
+  home:"⌂ 首页",share:"↗ 分享账户",
+  logout:"退出登录",active:"账户正常",
+  error:"无法加载账户",notLogged:"请先登录",
+  logoutConfirm:"确定要退出登录吗？",unknown:"未知",
+  shared:"我的 Alislamiah AATB Games 账户"
+ }
+};
+
+let lang=localStorage.getItem("aatb_language")||"ar";
+if(!translations[lang])lang="ar";
+$("language").value=lang;
+
+function applyLanguage(){
+ const t=translations[lang];
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ $("pageTitle").textContent=t.title;
+ $("pageSubtitle").textContent=t.subtitle;
+ $("loadingText").textContent=t.loading;
+ $("detailsTitle").textContent=t.details;
+ $("nameLabel").textContent=t.name;
+ $("emailLabel").textContent=t.email;
+ $("providerLabel").textContent=t.provider;
+ $("dateLabel").textContent=t.date;
+ $("copyUid").textContent=t.copy;
+ $("homeBtn").textContent=t.home;
+ $("shareBtn").textContent=t.share;
+ $("logoutBtn").textContent=t.logout;
+ $("accountStatus").textContent=t.active;
+}
+applyLanguage();
+
+$("language").addEventListener("change",e=>{
+ lang=e.target.value;
+ localStorage.setItem("aatb_language",lang);
+ applyLanguage();
+});
+
+$("backBtn").onclick=()=>history.length>1?history.back():location.href="index.html";
+$("homeBtn").onclick=()=>location.href="index.html";
+
+function providerName(user){
+ const id=user.providerData?.[0]?.providerId||"password";
+ const names={
+  "password":"Email / Password",
+  "google.com":"Google",
+  "github.com":"GitHub",
+  "facebook.com":"Facebook",
+  "apple.com":"Apple",
+  "microsoft.com":"Microsoft"
+ };
+ return names[id]||id;
+}
+
+function formatDate(value){
+ if(!value)return translations[lang].unknown;
+ let date;
+ if(typeof value.toDate==="function")date=value.toDate();
+ else if(typeof value==="number")date=new Date(value);
+ else if(value.seconds)date=new Date(value.seconds*1000);
+ else date=new Date(value);
+ if(isNaN(date.getTime()))return translations[lang].unknown;
+ return date.toLocaleString(lang);
+}
+
+function showMessage(value){
+ $("message").textContent=value;
+}
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  location.replace("signin.html");
+  return;
+ }
+
+ try{
+  let profile={};
+
+  try{
+   const profileRef=doc(db,"users",user.uid,"crash_word","profile");
+   const snapshot=await getDoc(profileRef);
+   if(snapshot.exists())profile=snapshot.data();
+  }catch(error){
+   console.warn("Profile read error:",error);
+  }
+
+  const name=profile.name||user.displayName||user.email?.split("@")[0]||"User";
+  const email=profile.email||user.email||"—";
+  const photo=profile.photoURL||user.photoURL||"";
+
+  $("userName").textContent=name;
+  $("userEmail").textContent=email;
+  $("detailName").textContent=name;
+  $("detailEmail").textContent=email;
+  $("detailProvider").textContent=profile.provider||providerName(user);
+  $("detailDate").textContent=formatDate(
+   profile.lastLoginAt||user.metadata.lastSignInTime
+  );
+  $("detailUid").textContent=user.uid;
+
+  const avatar=$("avatar");
+  avatar.textContent=name.charAt(0).toUpperCase();
+
+  if(photo){
+   const img=document.createElement("img");
+   img.src=photo;
+   img.alt="Profile";
+   img.referrerPolicy="no-referrer";
+   img.onerror=()=>img.remove();
+   avatar.textContent="";
+   avatar.appendChild(img);
+  }
+
+  $("loading").hidden=true;
+  $("accountContent").hidden=false;
+
+ }catch(error){
+  console.error(error);
+  $("loading").innerHTML="<p>"+translations[lang].error+"</p>";
+ }
+});
+
+$("copyUid").onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText($("detailUid").textContent);
+  showMessage(translations[lang].copied);
+ }catch{
+  showMessage("UID: "+$("detailUid").textContent);
+ }
+};
+
+$("shareBtn").onclick=async()=>{
+ const text=translations[lang].shared+"\n"+
+ window.location.origin+"/Alislamiah-AATB-Games/";
+ try{
+  if(navigator.share){
+   await navigator.share({title:"Alislamiah AATB Games",text});
+  }else{
+   await navigator.clipboard.writeText(text);
+   showMessage(translations[lang].copied);
+  }
+ }catch(error){
+  if(error.name!=="AbortError")showMessage(text);
+ }
+};
+
+$("logoutBtn").onclick=async()=>{
+ if(!confirm(translations[lang].logoutConfirm))return;
+ $("logoutBtn").disabled=true;
+ try{
+  await signOut(auth);
+  location.replace("signin.html");
+ }catch(error){
+  console.error(error);
+  showMessage("Logout failed: "+error.message);
+  $("logoutBtn").disabled=false;
+ }
+};
+</script>
+
+</body>
+</html>
