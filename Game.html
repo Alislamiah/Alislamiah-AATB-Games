@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071225">
+<title>Game - Alislamiah AATB Games</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Segoe UI,sans-serif}
+body{background:radial-gradient(circle at 50% 0%,#12365b55,transparent 45%),#060d1b;color:white;min-height:100vh}
+button,a,select{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.header{height:70px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#091528;border-bottom:1px solid #243b56;gap:10px}
+.brand{font-size:17px;font-weight:900;white-space:nowrap}
+.brand span{color:#20c9ec}
+.controls{display:flex;align-items:center;gap:10px}
+select{background:#12243a;color:white;border:1px solid #29415e;border-radius:9px;padding:9px;max-width:100px}
+.back{padding:10px 14px;border:1px solid #29415e;background:#12243a;border-radius:10px;color:#c8d9ed;font-size:12px;white-space:nowrap}
+.container{width:92%;max-width:850px;margin:45px auto 70px;text-align:center}
+.panel{background:linear-gradient(145deg,#122640,#0a1729);border:1px solid #243c58;border-radius:25px;padding:40px 25px;box-shadow:0 25px 80px #0005}
+.game-icon{width:210px;height:210px;object-fit:contain;border-radius:25px;margin:0 auto 27px;filter:drop-shadow(0 15px 30px #0008)}
+h1{font-size:29px;margin-bottom:12px}
+.description{color:#9aadc7;font-size:14px;line-height:1.8;max-width:520px;margin:0 auto}
+.buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:35px}
+.btn{min-width:145px;padding:15px 20px;border-radius:12px;border:1px solid #29415e;background:#182d47;color:white;font-weight:bold;font-size:14px}
+.btn.play{background:linear-gradient(110deg,#0878ed,#19c5e8);border:0;box-shadow:0 8px 25px #087cf044}
+.btn:hover{filter:brightness(1.15)}
+.btn:active{transform:scale(.97)}
+.info{margin-top:28px;font-size:11px;color:#718aa8}
+footer{text-align:center;padding:25px;border-top:1px solid #243b56;color:#718aa8;font-size:11px}
+@media(max-width:500px){
+.header{height:64px;padding:0 3%}
+.brand{font-size:12px}
+select{font-size:10px;padding:8px}
+.back{font-size:11px;padding:9px}
+.container{margin:25px auto 45px}
+.panel{padding:30px 16px}
+.game-icon{width:170px;height:170px}
+h1{font-size:23px}
+.buttons{display:grid;grid-template-columns:1fr}
+.btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+<div class="brand">ALISLAMIAH <span>GAMES</span></div>
+<div class="controls">
+<select id="language" aria-label="Language">
+<option value="en">English</option>
+<option value="ar">العربية</option>
+<option value="fr">Français</option>
+<option value="es">Español</option>
+<option value="ru">Русский</option>
+<option value="tr">Türkçe</option>
+<option value="zh">中文</option>
+</select>
+<a class="back" href="index.html" id="back">← Home</a>
+</div>
+</header>
+
+<main class="container">
+<section class="panel">
+
+<img id="gameIcon" class="game-icon" src="Sudoku.png" alt="Game icon">
+
+<h1 id="gameName">Loading...</h1>
+
+<p class="description" id="gameDescription"></p>
+
+<div class="buttons">
+<button class="btn play" id="playButton">▶ PLAY</button>
+<button class="btn" id="shareButton">↗ SHARE</button>
+<button class="btn" id="inviteButton">♧ INVITE FRIENDS</button>
+</div>
+
+<div class="info" id="info">ALISLAMIAH AATB GAMES</div>
+
+</section>
+</main>
+
+<footer id="footer">Alislamiah · All rights reserved</footer>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
+import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
+
+const config={
+apiKey:"AIzaSyBrv1ky0Br5nLb68uvdXE3o6QdzTKpIU4g",
+authDomain:"alislamiah-ai-34202.firebaseapp.com",
+projectId:"alislamiah-ai-34202",
+storageBucket:"alislamiah-ai-34202.firebasestorage.app",
+messagingSenderId:"683051452829",
+appId:"1:683051452829:web:e96e40422c7f31e563c774",
+measurementId:"G-LFQLND010S"
+};
+
+const app=initializeApp(config);
+const auth=getAuth(app);
+const $=id=>document.getElementById(id);
+
+const games={
+sudoku:{
+name:"Alislamiah Sudoku",
+icon:"Sudoku.png",
+url:"https://Alislamiah.github.io/Alislamiah-Sudoku",
+desc:{
+en:"Challenge your mind, sharpen your logic and enjoy the ultimate Sudoku experience.",
+ar:"اختبر ذكاءك وطوّر قدراتك المنطقية واستمتع بتجربة سودوكو مميزة.",
+fr:"Défiez votre esprit, améliorez votre logique et profitez de Sudoku.",
+es:"Desafía tu mente, mejora tu lógica y disfruta de Sudoku.",
+ru:"Испытайте свой ум, развивайте логику и играйте в судоку.",
+tr:"Zihninizi zorlayın, mantığınızı geliştirin ve Sudoku'nun keyfini çıkarın.",
+zh:"挑战你的思维，锻炼逻辑能力，享受数独体验。"
+}
+},
+crash:{
+name:"Alislamiah Crash Word",
+icon:"Crash.png",
+url:"https://Alislamiah.github.io/Alislamiah-Crash-Word",
+desc:{
+en:"Test your vocabulary, discover hidden words and challenge yourself in Alislamiah Crash Word.",
+ar:"اختبر مفرداتك واكتشف الكلمات المخفية وتحدّ نفسك في لعبة الإسلامية كراش وورد.",
+fr:"Testez votre vocabulaire, découvrez des mots cachés et relevez des défis.",
+es:"Pon a prueba tu vocabulario, descubre palabras ocultas y supera desafíos.",
+ru:"Проверьте свой словарный запас, находите скрытые слова и принимайте вызовы.",
+tr:"Kelime bilginizi test edin, gizli kelimeleri bulun ve meydan okumaları tamamlayın.",
+zh:"测试你的词汇量，发现隐藏单词，迎接文字挑战。"
+}
+}
+};
+
+const translations={
+en:{play:"▶ PLAY",share:"↗ SHARE",invite:"♧ INVITE FRIENDS",back:"← Home",info:"ALISLAMIAH AATB GAMES",footer:"Alislamiah · All rights reserved",notFound:"Game not found",notFoundDesc:"This game does not exist in our library.",copied:"Game link copied!",inviteText:"Join me on Alislamiah AATB Games!"},
+ar:{play:"▶ العب الآن",share:"↗ مشاركة",invite:"♧ دعوة الأصدقاء",back:"الرئيسية ←",info:"ألعاب الإسلامية",footer:"الإسلامية · جميع الحقوق محفوظة",notFound:"اللعبة غير موجودة",notFoundDesc:"هذه اللعبة غير موجودة في مكتبتنا.",copied:"تم نسخ رابط اللعبة!",inviteText:"انضم إليّ في ألعاب الإسلامية!"},
+fr:{play:"▶ JOUER",share:"↗ PARTAGER",invite:"♧ INVITER",back:"← Accueil",info:"ALISLAMIAH AATB GAMES",footer:"Tous droits réservés",notFound:"Jeu introuvable",notFoundDesc:"Ce jeu n'existe pas dans notre bibliothèque.",copied:"Lien copié !",inviteText:"Rejoignez-moi sur Alislamiah AATB Games !"},
+es:{play:"▶ JUGAR",share:"↗ COMPARTIR",invite:"♧ INVITAR AMIGOS",back:"← Inicio",info:"ALISLAMIAH AATB GAMES",footer:"Todos los derechos reservados",notFound:"Juego no encontrado",notFoundDesc:"Este juego no existe en nuestra biblioteca.",copied:"¡Enlace copiado!",inviteText:"¡Únete a mí en Alislamiah AATB Games!"},
+ru:{play:"▶ ИГРАТЬ",share:"↗ ПОДЕЛИТЬСЯ",invite:"♧ ПРИГЛАСИТЬ",back:"← Главная",info:"ALISLAMIAH AATB GAMES",footer:"Все права защищены",notFound:"Игра не найдена",notFoundDesc:"Этой игры нет в нашей библиотеке.",copied:"Ссылка скопирована!",inviteText:"Присоединяйтесь ко мне в Alislamiah AATB Games!"},
+tr:{play:"▶ OYNA",share:"↗ PAYLAŞ",invite:"♧ ARKADAŞ DAVET ET",back:"← Ana sayfa",info:"ALISLAMIAH AATB GAMES",footer:"Tüm hakları saklıdır",notFound:"Oyun bulunamadı",notFoundDesc:"Bu oyun kütüphanemizde bulunmuyor.",copied:"Oyun bağlantısı kopyalandı!",inviteText:"Alislamiah AATB Games'te bana katıl!"},
+zh:{play:"▶ 开始游戏",share:"↗ 分享",invite:"♧ 邀请朋友",back:"← 首页",info:"ALISLAMIAH AATB GAMES",footer:"版权所有",notFound:"未找到游戏",notFoundDesc:"我们的游戏库中没有这款游戏。",copied:"游戏链接已复制！",inviteText:"加入我的 Alislamiah AATB Games！"}
+};
+
+let lang=localStorage.getItem("aatb_language")||"en";
+if(!translations[lang])lang="en";
+
+const id=new URLSearchParams(location.search).get("game");
+const game=games[id]||null;
+
+function applyLanguage(){
+const t=translations[lang];
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+$("language").value=lang;
+$("back").textContent=t.back;
+$("footer").textContent=t.footer;
+$("info").textContent=t.info;
+$("playButton").textContent=t.play;
+$("shareButton").textContent=t.share;
+$("inviteButton").textContent=t.invite;
+if(game)$("gameDescription").textContent=game.desc[lang];
+}
+
+if(game){
+document.title=game.name+" - Alislamiah AATB Games";
+$("gameName").textContent=game.name;
+$("gameIcon").src=game.icon;
+$("gameIcon").alt=game.name;
+applyLanguage();
+
+$("playButton").onclick=()=>{
+location.href=game.url;
+};
+
+async function share(invite=false){
+const url=location.href;
+const t=translations[lang];
+const data={
+title:game.name,
+text:invite?t.inviteText:game.name,
+url
+};
+try{
+if(navigator.share){
+await navigator.share(data);
+}else if(navigator.clipboard&&window.isSecureContext){
+await navigator.clipboard.writeText(url);
+alert(t.copied);
+}else{
+prompt("Copy game link:",url);
+}
+}catch(e){
+if(e.name!=="AbortError")console.error(e);
+}
+}
+$("shareButton").onclick=()=>share(false);
+$("inviteButton").onclick=()=>share(true);
+}else{
+$("gameIcon").style.display="none";
+$("gameName").textContent=translations[lang].notFound;
+$("gameDescription").textContent=translations[lang].notFoundDesc;
+$("playButton").disabled=true;
+$("shareButton").disabled=true;
+$("inviteButton").disabled=true;
+applyLanguage();
+}
+
+$("language").onchange=e=>{
+lang=e.target.value;
+localStorage.setItem("aatb_language",lang);
+applyLanguage();
+};
+
+onAuthStateChanged(auth,user=>{
+if(!user)location.replace("signin.html");
+});
+</script>
+</body>
+</html>
